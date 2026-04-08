@@ -7,11 +7,10 @@ export async function GET(request, context) {
 
   try {
     // Using the same pattern as the orders route to get the ID
-    const { id } = context.params;
+    const { id } = await context.params;
 
-    if (!id || typeof id !== 'string') {
+    if (!id ) {
       return NextResponse.json(
-        { message: 'Product ID is required and must be a string.' },
         { status: 400 }
       );
     }

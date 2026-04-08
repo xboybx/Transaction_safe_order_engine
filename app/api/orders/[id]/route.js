@@ -6,12 +6,11 @@ import { getOrderById } from '../../../../services/orderService';
 export async function GET(request, context) {
   try {
     // 1. The 'id' from the URL is available in the 'params' object
-    const { id } = context.params;
+      const { id } = await context.params;
 
     // 2. Basic validation
-    if (!id || typeof id !== 'string') {
+    if (!id ) {
       return NextResponse.json(
-        { message: 'Order ID is required and must be a string.' },
         { status: 400 }
       );
     }
