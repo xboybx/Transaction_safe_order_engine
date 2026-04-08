@@ -44,6 +44,13 @@ export default function HomePage() {
   return (
     <div className="bg-zinc-100 dark:bg-black font-sans">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+        <div className="mb-8 rounded-3xl border border-zinc-200 bg-white p-6 text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200">
+          <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">Backend-first order processing demo</h1>
+          <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+            This app is mainly focused on safe transaction handling and reliable backend order processing, not polished UI design. The frontend is provided to demonstrate how the backend application works in practice.
+          </p>
+        </div>
+
         <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-8">
           Featured Products
         </h2>

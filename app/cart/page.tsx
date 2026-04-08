@@ -2,7 +2,16 @@
 
 import { useState } from 'react';
 import { useCart } from '../../context/CartContext';
+import CheckoutLoader from '../../components/CheckoutLoader';
 import { Trash2, Plus, Minus, CreditCard } from 'lucide-react';
+
+const checkoutSteps = [
+  'Fetching products from backend',
+  'Calculating stock availability',
+  'Ordering items',
+  'Writing to database',
+  'Final commit',
+];
 
 export default function CartPage() {
   const {
@@ -15,6 +24,7 @@ export default function CartPage() {
   } = useCart();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [checkoutStep, setCheckoutStep] = useState(1);
   const [message, setMessage] = useState<string | null>(null);
 
   const handleCheckout = async () => {
@@ -24,6 +34,7 @@ export default function CartPage() {
     }
 
     setIsSubmitting(true);
+    setCheckoutStep(1);
     setMessage(null);
 
     const idempotencyKey =
@@ -32,8 +43,9 @@ export default function CartPage() {
         : `order-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
     try {
-        // We send the Order Items to backend.
-      const response = await fetch('/api/orders', {
+      setCheckoutStep(2);
+      // Send the order to the backend and move to the next step while it processes.
+      const orderRequest = fetch('/api/orders', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -47,18 +59,24 @@ export default function CartPage() {
         }),
       });
 
+      setCheckoutStep(3);
+      const response = await orderRequest;
       const data = await response.json();
 
       if (!response.ok) {
         setMessage(data?.message || 'Order submission failed. Please try again.');
+        setCheckoutStep(1);
         return;
       }
 
+      setCheckoutStep(4);
       clearCart();
+      setCheckoutStep(5);
       setMessage(`Order placed successfully! Order ID: ${data.orderId}. Total: $${data.totalAmount.toFixed(2)}`);
     } catch (error) {
       console.error(error);
       setMessage('An unexpected error occurred while placing the order.');
+      setCheckoutStep(1);
     } finally {
       setIsSubmitting(false);
     }
@@ -159,6 +177,7 @@ export default function CartPage() {
           </div>
         )}
       </div>
+      {isSubmitting && <CheckoutLoader currentStep={checkoutStep} steps={checkoutSteps} />}
     </div>
   );
 }
