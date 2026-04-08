@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Wireless Bluetooth Headphones",
+    "description": "High-fidelity audio with a comfortable, over-ear design and 30-hour battery life.",
+    "imageUrl": "https://images.unsplash.com/photo-1518444025150-90e285e2b637?auto=format&fit=crop&w=800&q=80",
+    "category": "Electronics",
+    "price": 120.00,
+    "stock": 50
+  },
+  {
+    "name": "Smart Fitness Tracker Watch",
+    "description": "Monitor your heart rate, sleep, and activity levels with this sleek and waterproof fitness tracker.",
+    "imageUrl": "https://images.unsplash.com/photo-1517232115160-ff93364542dd?auto=format&fit=crop&w=800&q=80",
+    "category": "Wearables",
+    "price": 29.99,
+    "stock": 200
+  },
+  {
+    "name": "Portable Power Bank 10000mAh",
+    "description": "Charge your devices on the go with this compact and powerful 10000mAh power bank.",
+    "imageUrl": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80",
+    "category": "Accessories",
+    "price": 99.50,
+    "stock": 75
+  },
+  {
+    "name": "Ergonomic Mechanical Keyboard",
+    "description": "A tactile and responsive keyboard designed for comfort and productivity, with customizable RGB backlighting.",
+    "imageUrl": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+    "category": "Computer Peripherals",
+    "price": 45.00,
+    "stock": 150
+  },
+  {
+    "name": "4K Ultra HD Webcam",
+    "description": "Crystal-clear video for streaming and video conferencing, with a wide-angle lens and auto-focus.",
+    "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+    "category": "Computer Peripherals",
+    "price": 150.00,
+    "stock": 30
+  },
+  {
+    "name": "Insulated Stainless Steel Water Bottle",
+    "description": "Keep your drinks cold for 24 hours or hot for 12 with this double-walled, vacuum-insulated bottle.",
+    "imageUrl": "https://images.unsplash.com/photo-1526401281623-76dd9d8ba9e8?auto=format&fit=crop&w=800&q=80",
+    "category": "Lifestyle",
+    "price": 25.99,
+    "stock": 250
+  },
+  {
+    "name": "Yoga Mat with Carrying Strap",
+    "description": "A non-slip, eco-friendly yoga mat that provides excellent cushioning and comes with a convenient strap.",
+    "imageUrl": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
+    "category": "Fitness",
+    "price": 39.99,
+    "stock": 100
+  },
+  {
+    "name": "Electric Coffee Grinder",
+    "description": "Achieve the perfect grind for your coffee beans with this powerful and adjustable burr grinder.",
+    "imageUrl": "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80",
+    "category": "Kitchen",
+    "price": 85.00,
+    "stock": 60
+  },
+  {
+    "name": "Hardcover Notebook - A5, Lined",
+    "description": "A durable and stylish notebook with 200 lined pages, perfect for journaling or taking notes.",
+    "imageUrl": "https://images.unsplash.com/photo-1515876301303-42f6bb42d5b4?auto=format&fit=crop&w=800&q=80",
+    "category": "Office",
+    "price": 15.50,
+    "stock": 300
+  },
+  {
+    "name": "Aromatherapy Essential Oil Diffuser",
+    "description": "Create a relaxing atmosphere with this ultrasonic diffuser, featuring multiple mist modes and ambient light.",
+    "imageUrl": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+    "category": "Home Goods",
+    "price": 42.00,
+    "stock": 90
+  }
+]
