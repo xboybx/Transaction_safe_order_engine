@@ -6,8 +6,20 @@ export async function GET(request) {
   await dbConnect();
 
   const { searchParams } = new URL(request.url);
-  const page = parseInt(searchParams.get('page') || '1', 10);
-  const limit = parseInt(searchParams.get('limit') || '10', 10);
+  const pageString = searchParams.get('page') ?? '1';
+  const limitString = searchParams.get('limit') ?? '10';
+  const page = parseInt(pageString, 10);
+  const limit = parseInt(limitString, 10);
+
+
+  //pagination validation
+  if (Number.isNaN(page) || page < 1 || Number.isNaN(limit) || limit < 1) {
+    return NextResponse.json(
+      { message: 'Invalid pagination values. page and limit must be positive integers.' },
+      { status: 400 }
+    );
+  }
+
   const skip = (page - 1) * limit;
 
   try {

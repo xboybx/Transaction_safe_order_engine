@@ -19,6 +19,30 @@ const simulatePayment = async () => {
 export const createOrder = async ({ orderItems, idempotencyKey }) => {
     await dbConnect();
 
+    if (!orderItems || !Array.isArray(orderItems) || orderItems.length === 0) {
+        return {
+            statusCode: 400,
+            body: { message: 'Order items must be a non-empty array.' },
+        };
+    }
+
+    const invalidItem = orderItems.find(
+        item =>
+            !item ||
+            typeof item.productId !== 'string' ||
+            item.productId.trim() === '' ||
+            typeof item.quantity !== 'number' ||
+            !Number.isInteger(item.quantity) ||
+            item.quantity < 1
+    );
+
+    if (invalidItem) {
+        return {
+            statusCode: 400,
+            body: { message: 'Each order item must include a valid productId and a positive integer quantity.' },
+        };
+    }
+
     //Checking the order has idempotency key or is it a pending order
 
     /* fInd the key in db */

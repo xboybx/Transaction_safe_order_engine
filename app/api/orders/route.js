@@ -39,6 +39,23 @@ export async function POST(request) {
       );
     }
 
+    const invalidItem = orderItems.find(
+      item =>
+        !item ||
+        typeof item.productId !== 'string' ||
+        item.productId.trim() === '' ||
+        typeof item.quantity !== 'number' ||
+        !Number.isInteger(item.quantity) ||
+        item.quantity < 1
+    );
+
+    if (invalidItem) {
+      return NextResponse.json(
+        { message: 'Each order item must include a valid productId and a positive integer quantity.' },
+        { status: 400 }
+      );
+    }
+
     // 3. Delegate the core logic to the order service
     const { statusCode, body: responseBody } = await createOrder({
       orderItems,
